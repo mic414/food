@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韓味圖鑑｜K-Food Guide 韓國美食全收錄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #faf6f0;
+      --bg-card: #ffffff;
+      --text-main: #1f1a17;
+      --text-muted: #6b625b;
+      --accent-red: #c83e2b;
+      --accent-gold: #c99a5b;
+      --border-soft: #e8dfd3;
+      --shadow-sm: 0 4px 16px rgba(31, 26, 23, 0.06);
+      --shadow-lg: 0 16px 36px rgba(31, 26, 23, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    header.hero {
+      position: relative;
+      background: linear-gradient(135deg, #241916 0%, #3d211c 55%, #6e261c 100%);
+      color: #fff;
+      padding: 4.5rem 1.5rem 3.8rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header.hero::before {
+      content: "한식의 맛 · K-FOOD";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: clamp(3.2rem, 11vw, 8.5rem);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; max-width: 820px; margin: 0 auto; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      color: #f3d7b6;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Controls */
+    .controls-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 1.5rem;
+    }
+
+    .controls-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .filter-btn {
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .filter-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(200, 62, 43, 0.25);
+    }
+
+    .search-box { position: relative; flex: 1 1 230px; max-width: 300px; }
+    .search-box input {
+      width: 100%;
+      padding: 0.52rem 1rem 0.52rem 2.25rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent-red); }
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 0.85rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.82rem;
+      opacity: 0.65;
+    }
+
+    /* Main Grid */
+    main { max-width: 1280px; margin: 1.8rem auto 4rem; padding: 0 1.5rem; }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #efe7dc;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img,
+    .modal-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    .card-img-wrap img { transition: transform 0.4s ease; }
+    .card:hover .card-img-wrap img { transform: scale(1.05); }
+
+    .img-fallback {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 1rem; text-align: center;
+      color: var(--text-muted);
+      background: repeating-linear-gradient(45deg, #f7f1e8, #f7f1e8 10px, #efe6d9 10px, #efe6d9 20px);
+      font-size: 0.84rem;
+      gap: 0.35rem;
+    }
+
+    .card-tag {
+      position: absolute; top: 0.8rem; left: 0.8rem;
+      background: rgba(31, 26, 23, 0.78);
+      backdrop-filter: blur(4px);
+      color: #fff; font-size: 0.74rem;
+      padding: 0.25rem 0.68rem; border-radius: 999px;
+      z-index: 2;
+    }
+
+    .card-num {
+      position: absolute; bottom: 0.65rem; right: 0.75rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-main); font-size: 0.74rem; font-weight: 700;
+      padding: 0.15rem 0.52rem; border-radius: 6px;
+      z-index: 2;
+    }
+
+    .card-body { padding: 1.15rem 1.2rem 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .card-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 0.82rem; color: var(--accent-red); font-weight: 500; margin-bottom: 0.15rem; }
+    .card-title { font-family: 'Noto Serif TC', serif; font-size: 1.18rem; font-weight: 700; margin-bottom: 0.45rem; }
+    .card-desc {
+      font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; color: var(--text-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(20, 15, 12, 0.74);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none; align-items: center; justify-content: center;
+      padding: 1.2rem;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff; border-radius: 20px;
+      max-width: 820px; width: 100%; max-height: 90vh;
+      overflow-y: auto; display: grid; grid-template-columns: 1.1fr 1fr;
+      position: relative; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    @media (max-width: 720px) { .modal-card { grid-template-columns: 1fr; } }
+
+    .modal-img { background: #f2ebe1; min-height: 280px; max-height: 520px; }
+    .modal-content { padding: 2rem 1.8rem; display: flex; flex-direction: column; justify-content: center; }
+
+    .modal-close {
+      position: absolute; top: 0.9rem; right: 0.9rem;
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.92); color: var(--text-main);
+      font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); z-index: 2;
+    }
+    .modal-close:hover { background: var(--accent-red); color: #fff; }
+
+    .modal-cat {
+      display: inline-block; align-self: flex-start;
+      background: #f8ece8; color: var(--accent-red);
+      font-size: 0.78rem; font-weight: 700;
+      padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;
+    }
+    .modal-title { font-family: 'Noto Serif TC', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .modal-subtitle { font-family: 'Noto Sans KR', sans-serif; color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1rem; }
+    .modal-desc { font-size: 0.96rem; color: #3a332e; line-height: 1.75; margin-bottom: 1.2rem; }
+    .modal-tip {
+      background: var(--bg-paper); border-left: 3px solid var(--accent-gold);
+      padding: 0.85rem 1rem; border-radius: 0 10px 10px 0;
+      font-size: 0.86rem; color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center; padding: 2.2rem 1rem;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-muted); font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">KOREAN CULINARY ARCHIVE · 27 DISHES</span>
+      <h1>韓味圖鑑｜從街頭到餐桌的韓國美食</h1>
+      <p>網羅經典拌飯湯品、夜市人氣小吃、炭火烤肉海鮮，以及傳統宮廷與現代人氣韓式甜點，點擊任一料理探索背後風味。</p>
+    </div>
+  </header>
+
+  <section class="controls-wrap">
+    <div class="controls-inner">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-cat="all">全部料理 (27)</button>
+        <button class="filter-btn" data-cat="classic">經典主食與湯品</button>
+        <button class="filter-btn" data-cat="street">街頭人氣小吃</button>
+        <button class="filter-btn" data-cat="feast">烤肉、肉食與海鮮</button>
+        <button class="filter-btn" data-cat="dessert">韓式甜點與糕點</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜尋美食名稱、韓文或關鍵字..." />
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="status-bar">
+      <span id="countLabel">顯示 27 道美食</span>
+      <span>💡 點擊卡片可檢視大圖與風味介紹</span>
+    </div>
+    <div class="grid" id="foodGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="關閉">✕</button>
+      <div class="modal-img" id="modalImgBox"></div>
+      <div class="modal-content">
+        <span class="modal-cat" id="modalCat"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-subtitle" id="modalSub"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-tip" id="modalTip"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>韓味圖鑑 K-Food Guide ｜ 27 道韓國代表性美食專題網頁</p>
+  </footer>
+
+  <!-- 若您想將圖片直接寫死內嵌於網頁中，可將匯出檔內的資料貼於此處 -->
+  <script id="embedded-images">window.__EMBEDDED_IMAGES__ = {};</script>
+
+  <script>
+    const categoryNames = {
+      classic: "經典主食與湯品",
+      street: "街頭人氣小吃",
+      feast: "烤肉、肉食與海鮮",
+      dessert: "韓式甜點與糕點"
+    };
+
+    const dishes = [
+      { id: 1, img: "images/01.jpg", cat: "classic", name: "韓式紫菜飯捲", kr: "김밥 (Gimbap)", desc: "在塗抹香油與鹽的米飯中，捲入醃黃蘿蔔、紅蘿蔔絲、小黃瓜、蛋皮與火腿等豐富配料，外層刷上芝麻油切塊享用。", tip: "享用貼士：和日式壽司不同，韓式飯捲使用麻油調味而非醋飯，常搭配辣炒年糕醬汁或魚板湯一起吃。" },
+      { id: 2, img: "images/02.jpg", cat: "classic", name: "石鍋拌飯", kr: "돌솥비빔밥 (Dolsot Bibimbap)", desc: "滾燙石鍋鋪上白飯，整齊擺放櫛瓜、紅蘿蔔、香菇、蕨菜、豆芽、肉片與生蛋黃，拌入辣醬後底部會結出金黃香脆的鍋巴。", tip: "享用貼士：上桌後趁石鍋高溫先等 1～2 分鐘再攪拌，能吃到更多焦香鍋巴。" },
+      { id: 3, img: "images/03.jpg", cat: "street", name: "經典辣炒年糕", kr: "떡볶이 (Tteokbokki)", desc: "Q 彈有嚼勁的條狀年糕與片狀魚板，在甜辣濃郁的韓式辣椒醬汁中燉煮收汁，撒上青蔥提香，是韓國國民靈魂小吃。", tip: "享用貼士：剩餘的濃郁紅醬用來沾紫菜飯捲或炸物（튀김）是韓國人最道地的吃法。" },
+      { id: 4, img: "images/04.jpg", cat: "street", name: "韓式魚板湯串", kr: "어묵탕 (Eomuk-tang)", desc: "以白蘿蔔、昆布與小魚乾熬煮出清甜高湯，將串成波浪狀的魚板浸泡其中，秋冬街頭來上一串配熱湯最為暖胃。", tip: "享用貼士：韓國街邊攤的魚板湯通常可免費取用紙杯盛湯喝，沾醬油食用風味更佳。" },
+      { id: 5, img: "images/05.jpg", cat: "feast", name: "生牛肉佐活章魚", kr: "육회 탕탕이 (Yukhoe Tangtangi)", desc: "廣藏市場代表性料理！以梨汁與麻油拌勻的鮮甜生牛肉，搭配現切仍在盤中蠕動的活章魚，淋上生蛋黃拌食，鮮嫩彈牙雙重口感。", tip: "享用貼士：建議搭配香油海鹽醬沾取，並細嚼慢嚥感受章魚吸盤的獨特彈脆感。" },
+      { id: 6, img: "images/06.jpg", cat: "feast", name: "鐵盤烤五花肉", kr: "삼겹살 (Samgyeopsal)", desc: "厚切豬五花在鐵盤上煎烤至表面金黃焦香，一旁同步煎烤泡菜、洋蔥與杏鮑菇，搭配大醬湯與生菜包肉享用。", tip: "享用貼士：用烤五花逼出的豬油來煎烤酸泡菜，是韓國烤肉桌上不可或缺的美味秘訣。" },
+      { id: 7, img: "images/07.jpg", cat: "classic", name: "韓式炸醬麵", kr: "짜장면 (Jajangmyeon)", desc: "以春醬（黑豆醬）爆香大量洋蔥與豬肉丁炒製出濃稠鹹甜的黑亮醬汁，淋在彈牙粗麵條上，是韓劇出鏡率極高的中華料理。", tip: "享用貼士：吃韓式炸醬麵一定要配黃色醃蘿蔔（단무지）解膩，也可撒點辣椒粉提味。" },
+      { id: 8, img: "images/08.jpg", cat: "classic", name: "人蔘烏骨雞湯", kr: "오골계 삼계탕 (Samgyetang)", desc: "整隻烏骨雞腹中塞滿糯米、人蔘、紅棗與蒜頭慢火熬燉，湯頭乳白濃醇卻不油膩，是韓國人「以熱治熱」的夏至進補名菜。", tip: "享用貼士：可將附上的白飯倒入剩餘的人蔘雞湯中煮成雜炊，再配脆口蘿蔔泡菜超滿足。" },
+      { id: 9, img: "images/09.jpg", cat: "feast", name: "韓式雙拼炸雞佐起司醬", kr: "치즈 퐁듀 치킨 (Cheese Fondue Chicken)", desc: "外環擺滿原味酥脆與甜辣洋釀兩種風味的無骨炸雞，中央圍繞著濃郁融化的切達起司醬，罪惡又誘人的聚餐首選。", tip: "享用貼士：趁起司還保有流動感時大口沾裹，甜辣醬汁與鹹香起司形成絕妙平衡。" },
+      { id: 10, img: "images/10.jpg", cat: "feast", name: "洋釀炸雞配脆薯", kr: "양념치킨 (Yangnyeom Chicken)", desc: "炸得金黃酥脆的雞塊裹上一層閃亮酸甜的韓式辣醬，搭配炸薯條與醃白蘿蔔方塊，再來一罐水梨汁或冰涼飲品最過癮。", tip: "享用貼士：韓國吃炸雞必配的白色醃蘿蔔丁（치킨무）清脆酸甜，能瞬間消除油膩感。" },
+      { id: 11, img: "images/11.jpg", cat: "dessert", name: "首爾艾草／綠茶糖餅", kr: "서울호떡 (Seoul Hotteok)", desc: "融合艾草或抹茶香氣的綠色餅皮，在鐵板上壓扁半煎炸至外脆內 Q，裡頭包裹融化的黑糖肉桂餡，散發淡雅茶草香。", tip: "享用貼士：剛起鍋時內部黑糖漿非常燙口，咬第一口時請小心別燙到舌頭。" },
+      { id: 12, img: "images/12.jpg", cat: "feast", name: "韓式血腸與白切肉拼盤", kr: "순대 수육 (Sundae & Suyuk)", desc: "軟嫩肥瘦相間的白切豬肉（수육）搭配灌入冬粉與豬血的Q彈韓式血腸（순대），佐以韭菜與金針菇煮食，滋味濃郁厚實。", tip: "享用貼士：血腸推薦沾椒鹽粉、蝦醬或辣炒年糕湯汁；白切肉搭配蝦醬最能提鮮。" },
+      { id: 13, img: "images/13.jpg", cat: "feast", name: "韓式醬油螃蟹", kr: "간장게장 (Ganjang Gejang)", desc: "選用飽滿鮮活的梭子蟹浸泡在秘製醬油湯汁中醃漬熟成的生食佳餚，蟹膏橘紅鮮甜、蟹肉滑嫩如布丁，被譽為「白飯小偷」。", tip: "享用貼士：把熱騰騰的白飯直接挖進蟹殼裡，拌勻滿滿的蟹膏與醬汁一起吃最銷魂！" },
+      { id: 14, img: "images/14.jpg", cat: "classic", name: "馬鈴薯排骨湯", kr: "감자탕 (Gamjatang)", desc: "以豬脊骨長時間熬煮出鮮紅濃郁湯底，燉煮至骨肉輕易分離的豪邁大塊排骨，加上鬆軟馬鈴薯、白菜與蘇子粉香氣迷人。", tip: "享用貼士：一人份通常稱為「醒酒湯（뼈해장국）」，配白飯與泡菜吃極為飽足。" },
+      { id: 15, img: "images/15.jpg", cat: "street", name: "韓式海鮮煎餅", kr: "해물파전 (Haemul Pajeon)", desc: "大量青蔥段與花枝、蝦仁等海鮮拌入麵糊，在熱油鍋中煎至兩面金黃焦脆，放射狀切塊後沾取特調醋醬油享用。", tip: "享用貼士：下雨天聽著煎餅滋滋作響的聲音就像雨聲，韓國流行在雨天配瑪格利米酒吃煎餅。" },
+      { id: 16, img: "images/16.jpg", cat: "feast", name: "韓式炭烤鰻魚", kr: "장어구이 (Jangeo-gui)", desc: "將新鮮厚實的鰻魚直接炭烤至外皮金黃酥脆、肉質彈牙，底下鋪滿生洋蔥與韭菜去腥增香，展現原汁原味的韓式烤鰻風味。", tip: "享用貼士：推薦夾起烤鰻魚搭配薑絲、蒜片與紫蘇葉包起來吃，口感彈脆完全不膩。" },
+      { id: 17, img: "images/17.jpg", cat: "street", name: "韓式牽絲起司熱狗棒", kr: "치즈 핫도그 (Cheese Corn Dog)", desc: "酥炸麵衣包裹整塊莫札瑞拉起司與熱狗，外層裹上麵包粉炸至金黃，淋上番茄醬與蜂蜜芥末，輕咬一口就能拉出超長起司絲。", tip: "享用貼士：韓國街頭流行先在熱狗棒外滾上一層細砂糖再淋醬，鹹甜交織更道地！" },
+      { id: 18, img: "images/18.jpg", cat: "classic", name: "韓式水冷麵", kr: "물냉면 (Mul Naengmyeon)", desc: "不鏽鋼碗裡盛著帶著細碎冰沙的牛肉清湯，細韌彈牙的蕎麥麵條上點綴水梨片、牛腱肉、醃蘿蔔、小黃瓜、水煮蛋與辣醬。", tip: "享用貼士：享用前先用剪刀把麵條剪開，再依個人口味加入黃芥末與白醋調味，吃烤肉後配一碗超解膩。" },
+      { id: 19, img: "images/19.jpg", cat: "dessert", name: "韓式宮廷茶點拼盤", kr: "전통 다과상 (Korean Dessert Platter)", desc: "匯集堅果糖餅、五彩繽紛的傳統松餅（송편）、精緻年糕與現代創意塔點，展現傳統韓菓與現代甜點美學的華麗下午茶。", tip: "享用貼士：搭配大麥茶、五味子茶或傳統生薑桂皮茶（수정과），最能襯托米糕的清甜。" },
+      { id: 20, img: "images/20.jpg", cat: "dessert", name: "傳統蜜香藥果", kr: "약과 (Yakgwa)", desc: "以麵粉、麻油與蜂蜜調和壓模成花朵形狀油炸，再浸泡進蜂蜜糖漿中入味，口感紮實微潤帶有肉桂與薑汁的典雅香氣。", tip: "享用貼士：近年韓國吹起「藥果熱潮」，除了單吃，也很流行放在冰淇淋或餅乾上當配料。" },
+      { id: 21, img: "images/21.jpg", cat: "street", name: "韓式泡菜蒸餃", kr: "김치만두 (Kimchi Mandu)", desc: "傳統市場裡堆成小山的現蒸餃子，透薄微亮的麵皮裡塞滿微辣爽脆的泡菜豬肉冬粉餡，一口咬下肉汁與酸辣香氣四溢。", tip: "享用貼士：原味肉餡（고기만두）與泡菜餡（김치만두）常會混搭購買，沾醋醬油或配辣炒年糕吃都很棒。" },
+      { id: 22, img: "images/22.jpg", cat: "street", name: "夜市大鍋辣炒年糕與炸物", kr: "길거리 떡볶이 & 튀김", desc: "韓國布帳馬車最經典的景象！大鐵盤中滾煮著紅通通的年糕、高麗菜與魚板，點餐時再請老闆把炸青椒或炸海苔捲剪進去裹醬。", tip: "享用貼士：這類攤位點餐時常講「모둠 튀김（綜合炸物）」，請老闆直接淋上炒年糕醬汁最內行。" },
+      { id: 23, img: "images/23.jpg", cat: "dessert", name: "紅豆蒸糕", kr: "시루떡 (Sirutteok)", desc: "在白米與糯米粉間夾入滿滿整顆紅豆層層蒸熟的韓國傳統糕點，口感鬆軟帶點 Q 度，散發樸實自然的米香與紅豆甜味。", tip: "享用貼士：韓國人在搬新家、開店喬遷時常會分送紅豆蒸糕給鄰居，象徵驅邪祈福。" },
+      { id: 24, img: "images/24.jpg", cat: "dessert", name: "鮮奶油草莓甜品杯", kr: "딸기봉봉 (Cafe de Paris Bonbon)", desc: "風靡首爾的人氣網美甜品杯！透明杯底鋪滿冰沙與鮮奶油，上層豪邁疊滿新鮮大顆草莓並撒上如雪花般的糖粉。", tip: "享用貼士：冬季草莓盛產時最為鮮甜多汁，另外也有芒果、青葡萄等季節限定口味。" },
+      { id: 25, img: "images/25.jpg", cat: "dessert", name: "釜山堅果黑糖餅", kr: "씨앗호떡 (Ssiat Hotteok)", desc: "釜山南浦洞 BIFF 廣場必排隊美食！將圓鼓鼓的金黃炸糖餅剪開一個缺口，塞進滿滿的葵花籽、南瓜子、花生碎與黑糖蜜。", tip: "享用貼士：跟首爾扁平煎製的糖餅不同，釜山堅果糖餅外皮更酥脆膨鬆，堅果香氣極為濃郁。" },
+      { id: 26, img: "images/26.jpg", cat: "dessert", name: "濃醇生巧克力麻糬串", kr: "리얼 초코모찌 (Real Choco Mochi)", desc: "韓國超商與網購超人氣甜點，柔軟的可可麻糬外皮撒滿苦甜可可粉，中心包裹整顆濃郁滑順的生巧克力甘納許。", tip: "享用貼士：稍微退冰 5～10 分鐘後享用，內餡的生巧克力會呈現最綿密化口的狀態。" },
+      { id: 27, img: "images/27.jpg", cat: "feast", name: "韓式滷豬腳", kr: "족발 (Jokbal)", desc: "使用醬油、大蒜、生薑、桂皮等中藥材與辛香料慢火滷製的豬腳，切片後色澤油亮、皮 Q 肉嫩不油膩，充滿膠質香氣。", tip: "享用貼士：吃韓式豬腳必配涼拌蕎麥冷麵（막국수）以及生蒜片、蝦醬和辣蘿蔔絲。" }
+    ];
+
+    const fixedImages = window.__EMBEDDED_IMAGES__ || {};
+    const grid = document.getElementById("foodGrid");
+    const countLabel = document.getElementById("countLabel");
+    const filterTabs = document.getElementById("filterTabs");
+    const searchInput = document.getElementById("searchInput");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalImgBox = document.getElementById("modalImgBox");
+    const modalCat = document.getElementById("modalCat");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalTip = document.getElementById("modalTip");
+
+    let currentCat = "all";
+    let currentQuery = "";
+
+    function getImgSrc(dish) {
+      return fixedImages[dish.id] || dish.img;
+    }
+
+    function renderCards() {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = dishes.filter(d => {
+        const matchCat = currentCat === "all" || d.cat === currentCat;
+        const matchText = !q || d.name.toLowerCase().includes(q) || d.kr.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      countLabel.textContent = `顯示 ${filtered.length} 道美食（共 ${dishes.length} 道）`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">找不到符合「${currentQuery}」的美食。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => `
+        <article class="card" data-id="${d.id}">
+          <div class="card-img-wrap">
+            <img src="${getImgSrc(d)}" alt="${d.name}" loading="lazy"
+              onerror="this.outerHTML='<div class=\\'img-fallback\\'><strong>#${String(d.id).padStart(2, '0')} ${d.name}</strong><span>找不到圖片檔案：<code>${d.img}</code></span></div>'">
+            <span class="card-tag">${categoryNames[d.cat]}</span>
+            <span class="card-num">#${String(d.id).padStart(2, "0")}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kr">${d.kr}</div>
+            <h3 class="card-title">${d.name}</h3>
+            <p class="card-desc">${d.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const dish = dishes.find(d => d.id === Number(id));
+      if (!dish) return;
+      modalImgBox.innerHTML = `<img src="${getImgSrc(dish)}" alt="${dish.name}" onerror="this.outerHTML='<div class=\\'img-fallback\\'><strong>#${String(dish.id).padStart(2, '0')} ${dish.name}</strong><span>找不到圖片：<code>${dish.img}</code></span></div>'">`;
+      modalCat.textContent = categoryNames[dish.cat];
+      modalTitle.textContent = dish.name;
+      modalSub.textContent = dish.kr;
+      modalDesc.textContent = dish.desc;
+      modalTip.textContent = dish.tip;
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    filterTabs.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCat = btn.dataset.cat;
+      renderCards();
+    });
+
+    searchInput.addEventListener("input", e => {
+      currentQuery = e.target.value;
+      renderCards();
+    });
+
+    grid.addEventListener("click", e => {
+      const card = e.target.closest(".card");
+      if (card) openModal(card.dataset.id);
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    renderCards();
+  </script>
+</body>
+</html>
